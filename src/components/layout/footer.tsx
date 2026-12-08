@@ -1,18 +1,13 @@
-import { portfolioData } from "@/lib/portfolio-data";
-import { Code } from "lucide-react";
-import Link from "next/link";
+import { portfolioData } from '@/lib/portfolio-data';
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t">
-      <div className="container mx-auto py-6 px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-sm text-foreground/80">
-          <Code className="h-5 w-5 text-primary" />
-          <span>© {new Date().getFullYear()} {portfolioData.name}. All rights reserved.</span>
-        </div>
-        <div className="text-sm text-foreground/80">
-          Built with <Link href="https://nextjs.org/" className="font-medium text-primary hover:underline" target="_blank" rel="noopener noreferrer">Next.js</Link> and <Link href="https://tailwindcss.com/" className="font-medium text-primary hover:underline" target="_blank" rel="noopener noreferrer">Tailwind CSS</Link>.
-        </div>
+    <footer className="border-t border-white/[0.08] bg-[#0c0c0b]">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-8 text-xs text-[#8f8d87] sm:flex-row sm:items-center md:px-8">
+        <span>© {new Date().getFullYear()} {portfolioData.name}</span>
+        <span className="font-mono text-[11px]">
+          {portfolioData.basecamp.location} · {portfolioData.basecamp.coordinates}
+        </span>
       </div>
     </footer>
   );
